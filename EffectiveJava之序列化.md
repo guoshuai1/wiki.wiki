@@ -1,3 +1,5 @@
+父类中提供一个无参构造器
+
 ```java
 package EffectiveJava.SerializableLearn;
 
