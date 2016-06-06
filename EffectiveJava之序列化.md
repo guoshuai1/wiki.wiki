@@ -68,15 +68,15 @@ public class Foo extends AbstractFoo implements Serializable {
     public static final long serialVersionUID = 12312L;
 
     private void readObject(ObjectInputStream s) throws IOException, ClassNotFoundException {
-        s.defaultReadObject();
-        int x = s.readInt();
-        int y = s.readInt();
+        s.defaultReadObject();//先反序列化对象 
+        int x = s.readInt();//再反序列化父类的域 
+        int y = s.readInt();//再反序列化父类的域 
         initialize(x,y);
     }
     private void writeObject(ObjectOutputStream s) throws IOException {
-        s.defaultWriteObject();
-        s.writeInt(getX());
-        s.writeInt(getY());
+        s.defaultWriteObject();//先序列化对象 
+        s.writeInt(getX());//再序列化父类的域 
+        s.writeInt(getY());//再序列化父类的域 
     }
 
     public Foo(int x, int y) {
