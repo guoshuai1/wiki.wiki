@@ -1,4 +1,6 @@
-父类中提供一个无参构造器
+当一个父类实现Serializable接口后，他的子类都将自动的实现序列化。
+父类没有实现Serializable，子类序列化。
+需要：父类中提供一个无参构造器，子类要负责序列化（反序列化）父类的域。
 
 ```java
 package EffectiveJava.SerializableLearn;
