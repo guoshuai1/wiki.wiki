@@ -68,7 +68,7 @@ public class Foo extends AbstractFoo implements Serializable {
     public static final long serialVersionUID = 12312L;
 
     private void readObject(ObjectInputStream s) throws IOException, ClassNotFoundException {
-        s.defaultReadObject();//先反序列化对象 
+        s.defaultReadObject();//先反序列化对象 就算对象中所有与都是transient,也建议写，以免以后增加非transient的实例域，保持兼容性
         int x = s.readInt();//再反序列化父类的域 
         int y = s.readInt();//再反序列化父类的域 
         initialize(x,y);
