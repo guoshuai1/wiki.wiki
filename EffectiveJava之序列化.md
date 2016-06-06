@@ -1,4 +1,4 @@
-```java
+``java
 package EffectiveJava.SerializableLearn;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -48,3 +48,4 @@ public abstract class AbstractFoo {
     }
 
 }
+
