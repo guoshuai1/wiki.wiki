@@ -149,4 +149,4 @@ public class TimeClient {
 
 }
 ````
-本来打算写一个BIO的例子，结果发现代码运行至readLine就停了。开始以为是没有换行，检查后发现都已经换行（out.print**ln**()）,继续检查，发现TimeClient 并没有刷新缓冲区。导致server端，一直在等待。通过调用out.flush();或者new PrintWriter(new OutputStreamWriter(socket.getOutputStream()),true);
+本来打算写一个BIO的例子，结果发现代码运行至readLine挂起。开始以为是没有换行，检查后发现都已经换行（out.print**ln**()）,继续检查，发现TimeClient 并没有刷新缓冲区。导致server端拿不到换行，一直在等待。可以通过调用out.flush();或者new PrintWriter(new OutputStreamWriter(socket.getOutputStream()),true);解决
